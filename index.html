@@ -7,11 +7,11 @@
   <style>
     :root {
       --bg: #050202;
-      --bg-card: rgba(18, 6, 8, 0.78);
+      --bg-card: rgba(18, 6, 8, 0.82);
       --crimson: #ff1e27;
       --crimson-dark: #990f15;
       --crimson-glow: rgba(255, 30, 39, 0.45);
-      --border: rgba(255, 30, 39, 0.28);
+      --border: rgba(255, 30, 39, 0.3);
       --text: #ffffff;
       --muted: #b8a8aa;
       --font-display: 'Arial Black', Impact, system-ui, sans-serif;
@@ -29,7 +29,7 @@
       line-height: 1.6;
     }
 
-    /* Background Ambient Crimson Radial Glow + Particle Canvas */
+    /* Background Ambient Crimson Glow + Particle Canvas */
     #emberCanvas {
       position: fixed;
       inset: 0;
@@ -43,46 +43,28 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 75% 25%, rgba(220, 20, 30, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 75% 25%, rgba(220, 20, 30, 0.26) 0%, transparent 48%),
         radial-gradient(circle at 20% 65%, rgba(180, 15, 25, 0.18) 0%, transparent 52%),
-        radial-gradient(circle at 50% 95%, rgba(255, 30, 39, 0.15) 0%, transparent 45%);
+        radial-gradient(circle at 50% 95%, rgba(255, 30, 39, 0.16) 0%, transparent 45%);
       z-index: 0;
       pointer-events: none;
     }
 
-    /* Preloader (00% -> 100%) */
-    #preloader {
+    /* Top Boot Progress Strip (Non-Blocking!) */
+    .top-boot-bar {
       position: fixed;
-      inset: 0;
-      background: #040101;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    #preloader.hide { opacity: 0; visibility: hidden; }
-    .loader-num {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      color: var(--text);
-      text-shadow: 0 0 25px var(--crimson);
-      letter-spacing: 2px;
-    }
-    .loader-bar-wrap {
-      width: 220px;
+      top: 0;
+      left: 0;
       height: 3px;
-      background: #1f0a0c;
-      margin-top: 12px;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .loader-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--crimson);
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--crimson), #ff6b70);
       box-shadow: 0 0 12px var(--crimson);
+      z-index: 200;
+      animation: bootSweep 1.2s ease-out forwards;
+    }
+    @keyframes bootSweep {
+      from { transform: scaleX(0); transform-origin: left; }
+      to { transform: scaleX(1); transform-origin: left; }
     }
 
     /* Floating Glass Navbar */
@@ -97,11 +79,11 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 24px;
-      background: rgba(12, 4, 5, 0.72);
+      background: rgba(12, 4, 5, 0.78);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
     }
     .brand {
       font-family: var(--font-display);
@@ -142,25 +124,14 @@
     /* Main Wrapper */
     main { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Section Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px) scale(0.98);
-      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
     /* HERO SECTION */
     .hero {
-      min-height: 100vh;
+      min-height: 95vh;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
       gap: 30px;
-      padding-top: 90px;
+      padding-top: 95px;
     }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 110px; }
@@ -217,7 +188,7 @@
     .btn-red:hover { transform: translateY(-2px); box-shadow: 0 0 34px var(--crimson); }
 
     .btn-dark {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: #fff;
       border: 1px solid var(--border);
       padding: 13px 24px;
@@ -230,9 +201,9 @@
       cursor: pointer;
       transition: 0.25s;
     }
-    .btn-dark:hover { border-color: var(--crimson); background: rgba(255, 30, 39, 0.12); }
+    .btn-dark:hover { border-color: var(--crimson); background: rgba(255, 30, 39, 0.14); }
 
-    /* Neon Visor Silhouette Visual (Matches Video Hero) */
+    /* Neon Visor Silhouette Visual */
     .hero-visual {
       position: relative;
       display: flex;
@@ -241,12 +212,12 @@
     }
     .visor-frame {
       position: relative;
-      width: 340px;
-      height: 400px;
+      width: 330px;
+      height: 390px;
       border-radius: 22px;
       background: radial-gradient(circle at 50% 35%, rgba(255, 30, 39, 0.45), rgba(10, 2, 3, 0.95) 72%);
-      border: 1px solid rgba(255, 30, 39, 0.45);
-      box-shadow: 0 0 60px rgba(255, 30, 39, 0.28), inset 0 0 35px rgba(255, 30, 39, 0.25);
+      border: 1px solid rgba(255, 30, 39, 0.5);
+      box-shadow: 0 0 60px rgba(255, 30, 39, 0.3), inset 0 0 35px rgba(255, 30, 39, 0.25);
       overflow: hidden;
       display: flex;
       align-items: flex-end;
@@ -259,25 +230,25 @@
     }
     .visor-glow-bar {
       position: absolute;
-      top: 128px;
-      width: 155px;
+      top: 125px;
+      width: 150px;
       height: 16px;
       background: #ff2a32;
       border-radius: 999px;
       box-shadow: 0 0 25px #ff1e27, 0 0 55px #ff1e27, 0 0 90px #ff1e27;
       z-index: 3;
-      animation: visorPulse 2.4s infinite alternate;
+      animation: visorPulse 2.2s infinite alternate;
     }
     @keyframes visorPulse {
-      from { opacity: 0.85; transform: scaleX(0.97); }
-      to { opacity: 1; transform: scaleX(1.03); }
+      from { opacity: 0.85; transform: scaleX(0.96); }
+      to { opacity: 1; transform: scaleX(1.04); }
     }
     .hud-tag-floating {
       position: absolute;
       bottom: 16px;
       left: 16px;
       right: 16px;
-      background: rgba(8, 2, 3, 0.82);
+      background: rgba(8, 2, 3, 0.85);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       padding: 10px 14px;
@@ -289,7 +260,7 @@
       z-index: 4;
     }
 
-    /* STATS COUNTER STRIP (00:08 in video) */
+    /* STATS COUNTER STRIP */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -308,7 +279,7 @@
     }
     .stat-card:hover {
       border-color: var(--crimson);
-      box-shadow: 0 0 28px rgba(255, 30, 39, 0.25);
+      box-shadow: 0 0 28px rgba(255, 30, 39, 0.28);
       transform: translateY(-4px);
     }
     .stat-num {
@@ -327,11 +298,8 @@
       margin-top: 4px;
     }
 
-    /* SECTION HEADINGS (PROJECTS., ABOUT PRAVEEN., etc.) */
-    .sec-header {
-      text-align: center;
-      margin-bottom: 44px;
-    }
+    /* SECTION HEADINGS */
+    .sec-header { text-align: center; margin-bottom: 44px; }
     .sec-title {
       font-family: var(--font-display);
       font-size: clamp(2rem, 4.2vw, 3.1rem);
@@ -348,7 +316,7 @@
       margin-top: 6px;
     }
 
-    /* PROJECTS GRID (00:12 - 00:16 in video) */
+    /* PROJECTS GRID */
     .projects-section { margin-bottom: 100px; }
     .projects-grid {
       display: grid;
@@ -366,7 +334,7 @@
     .proj-card:hover {
       transform: translateY(-8px) scale(1.015);
       border-color: var(--crimson);
-      box-shadow: 0 15px 40px rgba(255, 30, 39, 0.28);
+      box-shadow: 0 15px 40px rgba(255, 30, 39, 0.32);
     }
     .proj-banner {
       height: 155px;
@@ -374,18 +342,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
-    .b1 { background: linear-gradient(135deg, #2b060a 0%, #7a0c14 55%, #120406 100%); }
-    .b2 { background: linear-gradient(135deg, #14051a 0%, #8f1122 55%, #090305 100%); }
-    .b3 { background: linear-gradient(135deg, #240905 0%, #a81818 55%, #0c0304 100%); }
+    .b1 { background: linear-gradient(135deg, #2b060a 0%, #850d16 55%, #120406 100%); }
+    .b2 { background: linear-gradient(135deg, #14051a 0%, #991224 55%, #090305 100%); }
+    .b3 { background: linear-gradient(135deg, #240905 0%, #b31919 55%, #0c0304 100%); }
 
     .proj-badge {
       align-self: flex-start;
       background: rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 4px 10px;
       border-radius: 6px;
       font-family: var(--font-mono);
@@ -396,7 +362,7 @@
       font-family: var(--font-display);
       font-size: 1.25rem;
       letter-spacing: 0.5px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
     .proj-body { padding: 20px; }
     .proj-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
@@ -410,7 +376,7 @@
       font-weight: 700;
     }
 
-    /* ABOUT SECTION (00:18 - 00:22 in video) */
+    /* ABOUT SECTION */
     .about-section { margin-bottom: 100px; }
     .about-grid {
       display: grid;
@@ -445,7 +411,7 @@
       border-radius: 18px;
       padding: 22px;
       transform: rotate(4deg);
-      box-shadow: 0 20px 50px rgba(255, 30, 39, 0.3);
+      box-shadow: 0 20px 50px rgba(255, 30, 39, 0.32);
       transition: transform 0.35s ease;
       text-align: center;
     }
@@ -465,7 +431,7 @@
       box-shadow: 0 0 25px var(--crimson);
     }
 
-    /* TECHNICAL SKILLS (00:26 - 00:28 in video) */
+    /* TECHNICAL SKILLS */
     .skills-section { margin-bottom: 100px; }
     .skills-grid {
       display: grid;
@@ -479,7 +445,7 @@
       padding: 20px;
       transition: 0.25s;
     }
-    .skill-card:hover { border-color: var(--crimson); box-shadow: 0 0 22px rgba(255, 30, 39, 0.2); }
+    .skill-card:hover { border-color: var(--crimson); box-shadow: 0 0 22px rgba(255, 30, 39, 0.22); }
     .skill-top {
       display: flex;
       justify-content: space-between;
@@ -503,7 +469,7 @@
       border-radius: 999px;
     }
 
-    /* MY ARSENAL (00:30 in video - 3D Icon Tiles) */
+    /* MY ARSENAL */
     .arsenal-section { margin-bottom: 100px; text-align: center; }
     .arsenal-grid {
       display: flex;
@@ -543,12 +509,12 @@
       text-transform: uppercase;
     }
 
-    /* CONTACT SECTION (00:32 - 00:38 in video) */
+    /* CONTACT SECTION */
     .contact-section { margin-bottom: 80px; }
     .contact-card {
       max-width: 680px;
       margin: 0 auto;
-      background: linear-gradient(180deg, rgba(35, 7, 11, 0.88), rgba(12, 3, 5, 0.95));
+      background: linear-gradient(180deg, rgba(35, 7, 11, 0.9), rgba(12, 3, 5, 0.96));
       border: 1px solid var(--crimson);
       border-radius: 20px;
       padding: 36px 30px;
@@ -558,13 +524,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 30, 39, 0.15);
+      background: rgba(255, 30, 39, 0.16);
       border: 1px solid var(--crimson);
       padding: 6px 14px;
       border-radius: 999px;
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
     .form-row {
       display: grid;
@@ -599,7 +565,7 @@
 
     .submit-wrap { text-align: center; margin-top: 18px; }
 
-    /* Interactive Modal for Project Details + Mini Terminal */
+    /* Interactive Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -646,13 +612,7 @@
   </style>
 </head>
 <body>
-  <!-- Preloader -->
-  <div id="preloader">
-    <div class="loader-num" id="loaderNum">00%</div>
-    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
-  </div>
-
-  <!-- Crimson Ambient & Ember Particles -->
+  <div class="top-boot-bar"></div>
   <div class="ambient-glow"></div>
   <canvas id="emberCanvas"></canvas>
 
@@ -672,7 +632,7 @@
   <main>
     <!-- HERO SECTION -->
     <section class="hero">
-      <div class="reveal visible">
+      <div>
         <div class="eyebrow">// CLOUD INFRASTRUCTURE • DEVSECOPS ENGINEER</div>
         <h1 class="hero-title">PRAVEEN<span>.</span></h1>
         <p class="hero-sub">
@@ -680,4 +640,26 @@
         </p>
         <div class="hero-btns">
           <a href="#projects" class="btn-red">Explore Projects</a>
-          <butt
+          <button class="btn-dark" onclick="openTerminalModal()">▶ Launch CLI Terminal</button>
+        </div>
+      </div>
+
+      <!-- Cinematic Red Neon Visor Visual -->
+      <div class="hero-visual">
+        <div class="visor-frame">
+          <div class="visor-glow-bar"></div>
+          <svg width="290" height="340" viewBox="0 0 290 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M145 36C96 36 68 78 64 134C61 175 72 204 82 222C46 238 22 274 16 340H274C268 274 244 238 208 222C218 204 229 175 226 134C222 78 194 36 145 36Z" fill="#090203" stroke="#ff1e27" stroke-width="2"/>
+            <path d="M92 126C92 94 114 72 145 72C176 72 198 94 198 126C198 162 176 194 145 194C114 194 92 162 92 126Z" fill="#030101"/>
+            <path d="M55 255L115 225L145 270L175 225L235 255" stroke="rgba(255,30,39,0.45)" stroke-width="2"/>
+          </svg>
+          <div class="hud-tag-floating">
+            <span>STATUS: <strong style="color:#ff1e27;">ONLINE</strong></span>
+            <span>LOC: <strong>CHENNAI, IN</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS COUNTER STRIP -->
+    <section class="s
