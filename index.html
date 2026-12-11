@@ -7,13 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.154.0/build/three.module.js"
-      }
-    }
-  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --cream: #f5efe2;
@@ -34,19 +28,19 @@
     html, body {
       height: 100%;
       overflow: hidden;
-      background: #000;
+      background: #0b090e;
       color: var(--cream);
       font-family: 'Manrope', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       user-select: none;
     }
 
-    /* Layer 0: 3D Canopy */
+    /* Layer 0: 3D Hanging Wisteria Canopy */
     #valley {
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: #0b090e;
+      background: radial-gradient(circle at 50% 45%, #161122 0%, #09070d 65%, #040306 100%);
     }
     .js-canvas-container {
       width: 100%;
@@ -66,6 +60,7 @@
       z-index: 1;
       pointer-events: none;
       opacity: 0;
+      transition: opacity 1s ease;
     }
 
     /* Layer 2: UI Overlay */
@@ -75,7 +70,7 @@
       z-index: 2;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 1.6s ease;
+      transition: opacity 1.2s ease;
     }
     .ui.on { opacity: 1; }
 
@@ -149,7 +144,7 @@
     }
 
     .hero h1 {
-      font-family: 'Antonio', sans-serif;
+      font-family: 'Antonio', Impact, sans-serif;
       font-weight: 400;
       font-size: calc(158 * var(--u));
       line-height: 0.92;
@@ -239,41 +234,12 @@
     .sound[aria-pressed="false"] .w { display: none; }
     .sound[aria-pressed="true"] .x { display: none; }
 
-    /* Layer 3: Loader */
-    .loader {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 1s ease, visibility 1s ease;
-    }
-    .loader span {
-      display: block;
-      width: max(6px, calc(9 * var(--u)));
-      height: max(6px, calc(9 * var(--u)));
-      border-radius: 50%;
-      background: var(--cream);
-      animation: pulseDot 1.2s ease-in-out infinite;
-    }
-    .loader.gone {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(0.4); opacity: 0.4; }
-    }
-
     /* Portfolio Drawer Overlay */
     .drawer-bg {
       position: fixed;
       inset: 0;
       z-index: 10;
-      background: rgba(6, 5, 10, 0.78);
+      background: rgba(6, 5, 10, 0.8);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       display: flex;
@@ -294,7 +260,7 @@
       width: min(860px, 100%);
       max-height: 86vh;
       overflow-y: auto;
-      background: rgba(18, 15, 24, 0.92);
+      background: rgba(18, 15, 24, 0.94);
       border: 1px solid rgba(245, 239, 226, 0.18);
       border-radius: 24px;
       padding: 32px;
@@ -388,17 +354,13 @@
         font-size: 11px;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .loader span { animation: none; }
-    }
   </style>
 </head>
 <body>
   <div id="valley" aria-hidden="true"><div class="js-canvas-container" id="canvasBox"></div></div>
   <canvas id="petals" aria-hidden="true"></canvas>
 
-  <div class="ui" id="ui">
+  <div class="ui on" id="ui">
     <header>
       <a class="logo" href="#" aria-label="Praveen K" onclick="event.preventDefault()">Praveen K</a>
       <nav aria-label="Main">
@@ -429,8 +391,6 @@
     </div>
   </div>
 
-  <div class="loader" id="loader"><span></span></div>
-
   <!-- Interactive Portfolio Drawer -->
   <div class="drawer-bg" id="drawerBg" onclick="if(event.target===this) closeDrawer()">
     <div class="drawer-card">
@@ -447,9 +407,7 @@
     </div>
   </div>
 
-  <script type="module">
-    import * as THREE from 'three';
-
+  <script>
     // =========================================================
     // 1. Portfolio Content Drawer
     // =========================================================
@@ -538,29 +496,29 @@
       `
     };
 
-    window.switchTab = function(key) {
+    function switchTab(key) {
       document.querySelectorAll('.d-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === key);
       });
       document.getElementById('drawerBody').innerHTML = SECTIONS[key] || SECTIONS.projects;
-    };
+    }
 
-    window.openDrawer = function(key, e) {
+    function openDrawer(key, e) {
       if (e) e.preventDefault();
       switchTab(key);
       document.getElementById('drawerBg').classList.add('open');
-    };
+    }
 
-    window.closeDrawer = function() {
+    function closeDrawer() {
       document.getElementById('drawerBg').classList.remove('open');
-    };
+    }
 
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeDrawer();
     });
 
     // =========================================================
-    // 2. Procedural Ambient Night-Garden Audio (Web Audio API)
+    // 2. Procedural Ambient Night-Garden Audio
     // =========================================================
     let audioCtx = null, masterGain = null, filterNode = null, soundOn = false;
     const soundBtn = document.getElementById('sound');
@@ -572,14 +530,11 @@
       filterNode = audioCtx.createBiquadFilter();
       filterNode.type = 'lowpass';
       filterNode.frequency.value = 950;
-
       masterGain = audioCtx.createGain();
       masterGain.gain.value = 0.0;
-
       filterNode.connect(masterGain);
       masterGain.connect(audioCtx.destination);
 
-      // Warm Fmaj9 ambient chord frequencies
       [174.61, 220.0, 261.63, 329.63, 392.0].forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
@@ -596,4 +551,29 @@
       initAudio();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       soundOn = !soundOn;
-      soundBtn.setAttribute('aria-pressed', St
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      masterGain.gain.setTargetAtTime(soundOn ? 0.55 : 0.0, audioCtx.currentTime, 0.35);
+    });
+
+    function setAudioMuffled(muffled) {
+      if (!audioCtx || !filterNode) return;
+      filterNode.frequency.setTargetAtTime(muffled ? 220 : 950, audioCtx.currentTime, 0.25);
+    }
+
+    // =========================================================
+    // 3. 3D Hanging Wisteria Canopy (Three.js r128)
+    // =========================================================
+    let renderer = null, scene = null, camera = null, breathGroup = null, uniforms = null;
+
+    function buildSpriteAtlas(mirrored) {
+      const W = 1024, H = 896;
+      const cols = 8, rows = 7;
+      const cw = W / cols, ch = H / rows;
+      const cvs = document.createElement('canvas');
+      cvs.width = W; cvs.height = H;
+      const ctx = cvs.getContext('2d');
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, W, H);
+
+      function rand(seed) {
+        const x = Mat
