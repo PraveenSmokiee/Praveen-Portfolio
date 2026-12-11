@@ -88,9 +88,6 @@
 
     main { position: relative; z-index: 5; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
 
-    .reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.show { opacity: 1; transform: translateY(0); }
-
     /* HERO SECTION */
     .hero {
       min-height: 100vh;
@@ -163,7 +160,7 @@
     }
     .btn-glass:hover { border-color: var(--blue); background: rgba(0, 212, 255, 0.16); }
 
-    /* HERO RIGHT: SEAMLESS 3D PORTRAIT STAGE (Blends directly into 3D Grid) */
+    /* HERO RIGHT: DIRECT HERO.PNG PORTRAIT */
     .portrait-stage {
       position: relative;
       display: flex;
@@ -176,8 +173,8 @@
       width: 410px;
       height: 410px;
       border-radius: 50%;
-      border: 1.5px dashed rgba(0, 212, 255, 0.5);
-      box-shadow: 0 0 70px rgba(0, 212, 255, 0.28), inset 0 0 45px rgba(0, 212, 255, 0.22);
+      border: 1.5px dashed rgba(0, 212, 255, 0.55);
+      box-shadow: 0 0 70px rgba(0, 212, 255, 0.3), inset 0 0 45px rgba(0, 212, 255, 0.22);
       animation: spinRing 18s linear infinite;
       pointer-events: none;
     }
@@ -185,11 +182,16 @@
 
     .portrait-blend {
       position: relative;
-      width: 380px;
-      height: 490px;
+      width: 370px;
+      height: 485px;
+      border-radius: 26px;
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      box-shadow: 0 25px 75px rgba(0, 212, 255, 0.32);
+      overflow: hidden;
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      background: #020817;
       transform-style: preserve-3d;
       transition: transform 0.15s ease-out;
       animation: floatHero 4.8s ease-in-out infinite;
@@ -204,23 +206,19 @@
       height: 100%;
       object-fit: cover;
       object-position: center top;
-      border-radius: 26px;
-      mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 45%, #000 58%, transparent 100%);
-      mask-image: radial-gradient(ellipse 78% 82% at 50% 45%, #000 58%, transparent 100%);
-      filter: contrast(1.12) saturate(1.15);
+      display: block;
     }
 
     .portrait-hud {
       position: absolute;
-      bottom: 18px;
-      left: 24px;
-      right: 24px;
-      background: rgba(2, 8, 22, 0.82);
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(2, 8, 22, 0.85);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-family: var(--mono);
       font-size: 0.74rem;
       display: flex;
@@ -398,11 +396,11 @@
         </div>
       </div>
 
-      <!-- Seamless Blended Portrait -->
+      <!-- Direct hero.png Image -->
       <div class="portrait-stage">
         <div class="holo-ring"></div>
         <div class="portrait-blend" id="tiltPortrait">
-          <img id="userHeroImg" class="portrait-img" alt="Praveen K" />
+          <img src="hero.png" class="portrait-img" alt="Praveen K" />
           <div class="portrait-hud">
             <span>STATUS: <strong style="color:#00d4ff;">ONLINE</strong></span>
             <span>NODE: <strong>CHENNAI, IN</strong></span>
@@ -412,14 +410,14 @@
     </section>
 
     <!-- STATS -->
-    <section class="stats-row reveal">
+    <section class="stats-row">
       <div class="stat-box"><div class="stat-val">15<span>+</span></div><div class="stat-lbl">Cloud & Security Labs</div></div>
       <div class="stat-box"><div class="stat-val">99<span>%</span></div><div class="stat-lbl">CI/CD Deployment Uptime</div></div>
       <div class="stat-box"><div class="stat-val">40<span>+</span></div><div class="stat-lbl">DevOps & Offensive Tools</div></div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="projects-wrap reveal">
+    <section id="projects" class="projects-wrap">
       <div class="sec-head">
         <h2>PROJECTS<span>.</span></h2>
         <p>// Hover for 3D depth • Click any card for architecture & repo</p>
@@ -450,7 +448,7 @@
     </section>
 
     <!-- LABS -->
-    <section id="labs" class="labs-wrap reveal">
+    <section id="labs" class="labs-wrap">
       <div class="sec-head">
         <h2>LIVE SIMULATORS<span>.</span></h2>
         <p>// Interactive DevOps Deployment & Cyber Defense Lab</p>
@@ -478,7 +476,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="about-wrap reveal">
+    <section id="about" class="about-wrap">
       <div class="sec-head">
         <h2>ABOUT PRAVEEN<span>.</span></h2>
         <p>// Security-First Cloud DevOps Engineer</p>
@@ -495,7 +493,7 @@
         </div>
         <div class="tilted-id-wrap">
           <div class="tilted-id">
-            <div class="id-pic"><img id="userIdImg" alt="PK" /></div>
+            <div class="id-pic"><img src="hero.png" alt="PK" /></div>
             <h3 style="font-family:var(--display); letter-spacing:1px;">PRAVEEN K</h3>
             <p style="font-family:var(--mono); font-size:0.75rem; color:var(--blue); margin:6px 0 14px;">CLOUD DEVOPS // DEVSECOPS</p>
             <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">Immediate Joiner • Chennai<br>+91 9360096187</p>
@@ -506,7 +504,7 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="skills-wrap reveal">
+    <section id="skills" class="skills-wrap">
       <div class="sec-head"><h2>TECHNICAL SKILLS<span>.</span></h2><p>// Core Infrastructure, Automation & Offensive Security</p></div>
       <div class="skills-grid">
         <div class="sk-card"><div class="sk-head"><div>AWS Cloud Architecture</div><span>92%</span></div><div class="sk-sub">EC2, S3, IAM Least Privilege, VPC, EKS, Lambda, RDS, Route 53, CloudWatch</div><div class="bar-bg"><div class="bar-fill" style="width:92%;"></div></div></div>
@@ -519,7 +517,7 @@
     </section>
 
     <!-- ARSENAL -->
-    <section id="arsenal" class="arsenal-wrap reveal">
+    <section id="arsenal" class="arsenal-wrap">
       <div class="sec-head"><h2>MY ARSENAL<span>.</span></h2><p>// Click any 3D tool cube to inspect usage</p></div>
       <div class="arsenal-row">
         <div class="cube-tile" onclick="showToolInfo('AWS Cloud', 'Provisioned EC2, VPC, S3, IAM Least-Privilege roles, Auto Scaling & CloudWatch alarms.')"><div class="cube-code">AWS</div><div class="cube-lbl">Cloud</div></div>
@@ -536,7 +534,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="contact-wrap reveal">
+    <section id="contact" class="contact-wrap">
       <div class="sec-head"><div class="tag-line">// GET IN TOUCH</div><h2>CONTACT<span>.</span></h2></div>
       <div class="contact-box">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:18px;">
@@ -568,32 +566,6 @@
   </div>
 
   <script>
-    // Auto-detect hero.png / hero.jpg / hero.jpeg in GitHub repo
-    (function loadHeroImage() {
-      const candidates = ['hero.png', 'hero.jpg', 'hero.jpeg', 'Hero.png', 'Hero.jpg'];
-      const heroImg = document.getElementById('userHeroImg');
-      const idImg = document.getElementById('userIdImg');
-      let idx = 0;
-
-      function tryNext() {
-        if (idx >= candidates.length) {
-          heroImg.style.display = 'none';
-          idImg.style.display = 'none';
-          idImg.parentElement.textContent = 'PK';
-          return;
-        }
-        const testSrc = candidates[idx++] + '?v=' + Date.now();
-        const probe = new Image();
-        probe.onload = () => {
-          heroImg.src = testSrc;
-          idImg.src = testSrc;
-        };
-        probe.onerror = tryNext;
-        probe.src = testSrc;
-      }
-      tryNext();
-    })();
-
     // 3D Perspective Cyber Grid + Floating Wireframe Cubes + Warp Blue Particles
     (function() {
       const canvas = document.getElementById('cyber3dCanvas');
@@ -708,11 +680,6 @@
       }
       render();
     })();
-
-    const revObs = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('show'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
     const portrait = document.getElementById('tiltPortrait');
     if (portrait) {
